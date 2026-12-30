@@ -1,0 +1,16 @@
+services:
+  daftaros:
+    build: .
+    ports:
+      - "4000:4000"
+    environment:
+      # CHANGE THIS before any real deployment
+      JWT_SECRET: "change-me-to-a-long-random-secret"
+      SEED_DEMO: "true"
+      DATABASE_PATH: /data/daftaros.db
+    volumes:
+      - daftaros-data:/data
+    restart: unless-stopped
+
+volumes:
+  daftaros-data:
